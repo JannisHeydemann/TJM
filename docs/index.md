@@ -18,6 +18,10 @@ A Fabric mod that adds a custom **Journey** advancement tab and a few Nether rul
 3. Start the game.
 
 ## Pages
-- [Game Mechanics](Game-Mechanics.md)
+- [Game Mechanics](game-mechanics/index.md)
+    - [Advancements](game-mechanics/advancements.md)
+    - [Nether rules](game-mechanics/nether-rules.md)
+    - [Elytra](game-mechanics/elytra.md)
+    - [Configuration](game-mechanics/configuration.md)
 - [Code Documentation](Code-Documentation.md)
 - [Contributing](Contributing.md)
