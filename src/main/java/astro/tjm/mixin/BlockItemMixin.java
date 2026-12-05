@@ -2,23 +2,19 @@ package astro.tjm.mixin;
 
 import astro.tjm.config.TheJourneyMattersConfig;
 import astro.tjm.config.TheJourneyMattersConfigManager;
+import astro.tjm.rules.NetherRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.*;
 
 
 @Mixin(BlockItem.class)
@@ -31,17 +27,12 @@ public class BlockItemMixin {
         BlockItem blockItem = (BlockItem) (Object) this;
         TheJourneyMattersConfig config = TheJourneyMattersConfigManager.getConfig();
 
-        List<Block> blocks = new ArrayList<>();
-
-        for (String blockId : config.disallowedNetherBlocks) {
-            try {
-                Identifier id = Identifier.parse(blockId);
-                blocks.add(BuiltInRegistries.BLOCK.getValue(id));
-            } catch (Exception ignored) {}
-
+        if (placeContext.getLevel().dimension() != Level.NETHER) {
+            return;
         }
 
-        if (placeContext.getLevel().dimension() == Level.NETHER && blocks.contains(blockItem.getBlock())) {
+        String blockId = BuiltInRegistries.BLOCK.getKey(blockItem.getBlock()).toString();
+        if (NetherRules.isDisallowed(config.disallowedNetherBlocks, blockId)) {
             cir.setReturnValue(InteractionResult.FAIL);
         }
     }
@@ -59,7 +50,7 @@ public class BlockItemMixin {
             BlockPos targetPos = placeContext.getClickedPos();
             int maxHeight = config.maxBuildHeight;
 
-            if (targetPos.getY() >= maxHeight) {
+            if (NetherRules.exceedsBuildHeight(targetPos.getY(), maxHeight)) {
                 assert player != null;
                 player.sendOverlayMessage(
                         Component.translatable("tjm.nether.maxheight", maxHeight)

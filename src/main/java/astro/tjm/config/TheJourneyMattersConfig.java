@@ -7,5 +7,9 @@ import java.util.List;
  */
 public class TheJourneyMattersConfig {
     public int maxBuildHeight = 127;
-    public List<String> disallowedNetherBlocks = List.of(new String[]{"minecraft:ice", "minecraft:packed_ice", "minecraft:frosted_ice", "minecraft:blue_ice"});
+    public List<String> disallowedNetherBlocks = defaultDisallowedNetherBlocks();
+
+    public static List<String> defaultDisallowedNetherBlocks() {
+        return List.of("minecraft:ice", "minecraft:packed_ice", "minecraft:frosted_ice", "minecraft:blue_ice");
+    }
 }
