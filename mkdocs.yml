@@ -31,6 +31,11 @@ markdown_extensions:
   - pymdownx.superfences
 nav:
   - Home: index.md
-  - Game Mechanics: Game-Mechanics.md
+  - Game Mechanics:
+      - Overview: game-mechanics/index.md
+      - Advancements: game-mechanics/advancements.md
+      - Nether rules: game-mechanics/nether-rules.md
+      - Elytra: game-mechanics/elytra.md
+      - Configuration: game-mechanics/configuration.md
   - Code Documentation: Code-Documentation.md
   - Contributing: Contributing.md

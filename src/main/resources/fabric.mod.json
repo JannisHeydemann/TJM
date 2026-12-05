@@ -14,7 +14,7 @@
 	],
 	"contributors": [],
 	"mixins": [
-		"overworldinfrastructure.mixins.json"
+		"tjm.mixins.json"
 	],
 	"contact": {
 		"homepage": "https://github.com/JannisHeydemann/TJM",
