@@ -16,13 +16,29 @@ public class TheJourneyMattersConfigManager {
             .setPrettyPrinting()
             .create();
 
+    static final String FILE_NAME = "tjm.json";
+    /** Config file name used before the mod was renamed to {@code tjm}. */
+    static final String LEGACY_FILE_NAME = "overworldinfrastructure.json";
+
     private static final Path CONFIG_PATH = FabricLoader.getInstance()
             .getConfigDir()
-            .resolve("overworldinfrastructure.json");
+            .resolve(FILE_NAME);
+
+    private static void migrateLegacyConfig() {
+        Path legacy = CONFIG_PATH.resolveSibling(LEGACY_FILE_NAME);
+        if (!Files.exists(CONFIG_PATH) && Files.exists(legacy)) {
+            try {
+                Files.move(legacy, CONFIG_PATH);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
     private static TheJourneyMattersConfig config;
 
     public static void load() {
+        migrateLegacyConfig();
         if (Files.exists(CONFIG_PATH)) {
             try {
                 String json = Files.readString(CONFIG_PATH);

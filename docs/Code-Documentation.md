@@ -10,7 +10,7 @@ Package root: `astro.tjm` (mod id `tjm`). Entrypoints are declared in `fabric.mo
 | `config.TheJourneyMattersConfig` | Config values: `maxBuildHeight`, `disallowedNetherBlocks`. |
 | `config.TheJourneyMattersConfigManager` | Loads and saves the config as JSON (Gson) in the Fabric config dir. `getConfig()` lazy-loads. |
 | `config.TheJourneyMattersConfigScreen` | Builds the YACL config screen. |
-| `mixin.TJMMixin` | Mixin on `BlockItem#place`, cancelling placement in the Nether for the height limit and disallowed blocks. Registered in `overworldinfrastructure.mixins.json`. |
+| `mixin.BlockItemMixin` | Mixin on `BlockItem#place`, cancelling placement in the Nether for the height limit and disallowed blocks. Registered in `tjm.mixins.json`. |
 
 ## Resources
 - `data/tjm/advancement/root.json` and `adventure/*.json` – advancements.
