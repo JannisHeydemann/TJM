@@ -51,10 +51,11 @@ public class BlockItemMixin {
             int maxHeight = config.maxBuildHeight;
 
             if (NetherRules.exceedsBuildHeight(targetPos.getY(), maxHeight)) {
-                assert player != null;
-                player.sendOverlayMessage(
-                        Component.translatable("tjm.nether.maxheight", maxHeight)
-                );
+                if (player != null) {
+                    player.sendOverlayMessage(
+                            Component.translatable("tjm.nether.maxheight", maxHeight)
+                    );
+                }
 				cir.setReturnValue(InteractionResult.FAIL);
             }
         }

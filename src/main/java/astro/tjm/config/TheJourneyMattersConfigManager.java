@@ -8,6 +8,8 @@ import net.fabricmc.loader.api.FabricLoader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Loads and saves the JSON config file in the Fabric config directory.
@@ -16,6 +18,8 @@ public class TheJourneyMattersConfigManager {
     static final String FILE_NAME = "tjm.json";
     /** Config file name used before the mod was renamed to {@code tjm}. */
     static final String LEGACY_FILE_NAME = "overworldinfrastructure.json";
+
+    private static final Logger LOGGER = Logger.getLogger("tjm");
 
     private static final Gson GSON = new GsonBuilder()
             .setPrettyPrinting()
@@ -93,6 +97,7 @@ public class TheJourneyMattersConfigManager {
         try {
             parsed = GSON.fromJson(json, TheJourneyMattersConfig.class);
         } catch (JsonParseException e) {
+            LOGGER.log(Level.WARNING, "Invalid TJM config JSON, using defaults: " + e.getMessage());
             return new TheJourneyMattersConfig();
         }
 

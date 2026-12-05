@@ -23,7 +23,7 @@ Settings are stored in `config/tjm.json`:
 }
 ```
 
-A missing or invalid file is replaced with the defaults. A missing field falls back to its default.
+A missing file is created with the defaults. An invalid file (for example a JSON syntax error) is ignored: the defaults are used, a warning is logged, and the file stays on disk until you save from the config screen. A missing field falls back to its default.
 
 ## Migrating from `overworldinfrastructure.json`
 Before the mod was renamed, the config was called `config/overworldinfrastructure.json`. If `tjm.json` does not exist but the old file does, the old file is moved to `tjm.json` on startup, so your settings are kept. If both exist, `tjm.json` is used and the old file is left alone.
